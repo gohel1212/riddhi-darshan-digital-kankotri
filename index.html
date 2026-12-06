@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Riddhi &amp; Darshan — Digital Wedding Kankotri</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Riddhi &amp; Darshan — શુભ લગ્ન કંકોત્રી" />
+  <meta property="og:description" content="ચિ. રિદ્ધી સંગ ચિ. દર્શન • તા. ૧૨/૦૨/૨૦૨૭, શુક્રવાર • પરમાર પરિવાર આપનું હાર્દિક સ્વાગત કરે છે." />
+  <meta property="og:image" content="https://gohel1212.github.io/riddhi-darshan-digital-kankotri/couple-photo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-backdrop" aria-hidden="true"></div>
+
+  <!-- FLOATING CONTROLS -->
+  <button id="musicBtn" class="float-btn float-music" type="button" aria-label="Toggle wedding music" title="Music">
+    <span id="musicIcon">&#9835;</span>
+  </button>
+
+  <button id="langToggleBtn" class="float-pill float-lang" type="button" aria-label="Switch language">
+    <span class="lang-dot"></span>
+    <span id="langLabel">English</span>
+  </button>
+
+  <button id="replayBtn" class="float-pill float-replay hidden" type="button" title="Replay Door Animation">
+    &#8635; <span data-gu="ફરીથી જુઓ" data-en="Replay">ફરીથી જુઓ</span>
+  </button>
+
+  <!-- PHONE FRAME CONTAINER -->
+  <div class="phone-shell">
+    <!-- ==================== 1. SAGE BOTANICAL DOOR COVER ==================== -->
+    <div id="doorOverlay" class="door-overlay" role="dialog" aria-label="Tap to open wedding invitation">
+      <div class="door-half door-left">
+        <div class="door-botanical door-botanical-tl"></div>
+        <div class="door-botanical door-botanical-bl"></div>
+        <div class="door-panel-inset"></div>
+        <div class="door-gold-edge door-edge-right"></div>
+      </div>
+
+      <div class="door-half door-right">
+        <div class="door-botanical door-botanical-tr"></div>
+        <div class="door-botanical door-botanical-br"></div>
+        <div class="door-panel-inset"></div>
+        <div class="door-gold-edge door-edge-left"></div>
+      </div>
+
+      <!-- Hanging Cord & Ornate Seal -->
+      <div id="doorCenterSealWrap" class="door-center-wrap">
+        <div class="hanging-cord"></div>
+        <button id="tapToOpenBtn" class="wax-crest" type="button">
+          <span class="crest-inner">
+            <span class="crest-gu">॥ શ્રી ગણેશાય નમઃ ॥</span>
+            <span class="crest-title">Riddhi &amp; Darshan</span>
+            <span class="crest-tap" data-gu="ખોલવા માટે ટચ કરો" data-en="TAP TO OPEN">TAP TO OPEN</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 2. ROYAL PLEATED SILK CURTAINS ==================== -->
+    <div id="curtainOverlay" class="curtain-overlay" aria-hidden="true">
+      <div class="curtain-half curtain-left"></div>
+      <div class="curtain-half curtain-right"></div>
+    </div>
+
+    <!-- FALLING PETALS CANVAS -->
+    <canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+    <!-- ==================== 3. MAIN SCROLLABLE KANKOTRI ==================== -->
+    <main id="kankotriContent" class="kankotri-main">
+
+      <!-- HERO COURTYARD ARCH -->
+      <section class="hero-courtyard">
+        <div class="hero-arch-card">
+          <div class="ganesh-top">
+            <div class="ganesh-emblem" aria-hidden="true">ॐ</div>
+            <p class="shlok-text" data-gu="॥ શ્રી ગણેશાય નમઃ ॥" data-en="|| Shree Ganeshay Namah ||">॥ શ્રી ગણેશાય નમઃ ॥</p>
+            <p class="mantra-sub">વક્રતુંડ મહાકાય સૂર્યકોટિ સમપ્રભઃ । નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥</p>
+          </div>
+
+          <!-- Personalized Guest Greeting (shown cleanly for every guest) -->
+          <div id="guestBanner" class="guest-banner">
+            <span class="guest-label" data-gu="સ્નેહી શ્રી," data-en="Dear Guest,">સ્નેહી શ્રી,</span>
+            <span id="guestDisplayName" class="guest-name" data-gu="આપ સહપરિવાર" data-en="You &amp; Your Family">આપ સહપરિવાર</span>
+          </div>
+
+          <p class="intro-line" data-gu="॥ મંગલ પરિણય ॥" data-en="WE'RE GETTING MARRIED">॥ મંગલ પરિણય ॥</p>
+
+          <!-- Couple Photo in Ornate Arch -->
+          <div class="couple-frame">
+            <img src="couple-photo.jpg" alt="Riddhi and Darshan" class="couple-photo" />
+          </div>
+
+          <!-- Couple Names & Parents -->
+          <div class="couple-names-block">
+            <h1 class="bride-name">
+              <span class="gu-only">ચિ. રિદ્ધી</span>
+              <span class="en-only">Riddhi</span>
+            </h1>
+            <p class="parent-line" data-gu="અ.સૌ. કિરણબેન તથા શ્રી ભરતભાઈ જેઠાભાઈ પરમારની સુપુત્રી (રાજકોટ)" data-en="Daughter of Smt. Kiranben &amp; Shri Bharatbhai Jethabhai Parmar (Rajkot)">
+              અ.સૌ. કિરણબેન તથા શ્રી ભરતભાઈ જેઠાભાઈ પરમારની સુપુત્રી (રાજકોટ)
+            </p>
+
+            <div class="weds-divider">
+              <span class="divider-line"></span>
+              <span class="weds-script" data-gu="સંગ" data-en="&amp;">સંગ</span>
+              <span class="divider-line"></span>
+            </div>
+
+            <h1 class="groom-name">
+              <span class="gu-only">ચિ. દર્શન</span>
+              <span class="en-only">Darshan</span>
+            </h1>
+            <p class="parent-line" data-gu="કેશોદ નિવાસી ગં. સ્વ. સોનલબેન તથા સ્વ. પ્રફુલભાઈ મોહનભાઈ ગોહેલના સુપુત્ર" data-en="Son of Late Sonalben &amp; Late Prafulbhai Mohanbhai Gohel (Keshod)">
+              કેશોદ નિવાસી ગં. સ્વ. સોનલબેન તથા સ્વ. પ્રફુલભાઈ મોહનભાઈ ગોહેલના સુપુત્ર
+            </p>
+          </div>
+
+          <p class="hero-invite-verse" data-gu="સવંત ૨૦૮૩, મહા સુદ ૫, શુક્રવાર, તા. ૧૨/૦૨/૨૦૨૭ ના શુભ દિવસે તોરણ નિરધારેલ છે. આ શુભ પ્રસંગે પ્રભુતામાં પગલા માંડતા નવદંપતિને આપના અમીભર્યા આશિષ આપવા સહપરિવાર પધારશોજી." data-en="With the blessings of Kuldevi Mataji, we joyfully invite you and your family to bless the couple as they begin their sacred journey together.">
+            સવંત ૨૦૮૩, મહા સુદ ૫, શુક્રવાર, તા. ૧૨/૦૨/૨૦૨૭ ના શુભ દિવસે તોરણ નિરધારેલ છે. આ શુભ પ્રસંગે પ્રભુતામાં પગલા માંડતા નવદંપતિને આપના અમીભર્યા આશિષ આપવા સહપરિવાર પધારશોજી.
+          </p>
+
+          <div class="scroll-cue">
+            <span data-gu="નીચે સ્ક્રોલ કરો" data-en="Scroll to explore">નીચે સ્ક્રોલ કરો</span>
+            <span class="scroll-arrow">&darr;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: SCRATCH TO REVEAL DATE -->
+      <section class="card-section reveal-on-scroll" id="scratchSection">
+        <div class="section-header">
+          <span class="section-kicker" data-gu="શુભ લગ્ન તારીખ" data-en="OUR FOREVER BEGINS">શુભ લગ્ન તારીખ</span>
+          <h2 class="section-title-script" data-gu="તારીખ જોવા માટે ઘસો" data-en="Scratch to Reveal">તારીખ જોવા માટે ઘસો</h2>
+          <p class="section-sub" data-gu="દિલ પર આંગળી ઘસીને શુભ તારીખ જુઓ" data-en="Rub the glittering heart gently with your finger">દિલ પર આંગળી ઘસીને શુભ તારીખ જુઓ</p>
+        </div>
+
+        <div class="scratch-heart-stage">
+          <div class="revealed-date-card">
+            <div class="date-badge-tithi" data-gu="મહા સુદ ૫ • સંવત ૨૦૮૩" data-en="Maha Sud 5 • Samvat 2083">મહા સુદ ૫ • સંવત ૨૦૮૩</div>
+            <div class="date-main" data-gu="૧૨ ફેબ્રુઆરી, ૨૦૨૭" data-en="February 12, 2027">૧૨ ફેબ્રુઆરી, ૨૦૨૭</div>
+            <div class="date-day" data-gu="શુક્રવાર • સવારે ૯-૦૦ કલાકે" data-en="Friday • 9:00 AM Onwards">શુક્રવાર • સવારે ૯-૦૦ કલાકે</div>
+          </div>
+
+          <canvas id="scratchCanvas" class="scratch-canvas" width="280" height="255"></canvas>
+        </div>
+
+        <div class="save-date-actions">
+          <button id="btnSaveDateIcs" class="btn-olive" type="button">
+            &#128197; <span data-gu="કેલેન્ડરમાં સેવ કરો (Save Date)" data-en="SAVE THE DATE">કેલેન્ડરમાં સેવ કરો (Save Date)</span>
+          </button>
+          <a id="btnGoogleCal" class="btn-outline-olive" target="_blank" rel="noopener"
+             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Riddhi+%26+Darshan+Wedding+(%E0%AA%B6%E0%AB%81%E0%AA%AD+%E0%AA%B2%E0%AA%97%E0%AB%8D%E0%AA%A8)&dates=20270212T033000Z/20270212T103000Z&location=Jalaram+Party+Plot,+Junagadh+Bypass,+Keshod+362220&details=Parmar+Parivar+warmly+invites+you+to+the+wedding+of+Riddhi+%26+Darshan.">
+            + Google Calendar
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION: LIVE COUNTDOWN -->
+      <section class="card-section countdown-section reveal-on-scroll">
+        <div class="section-header">
+          <span class="section-kicker" data-gu="શુભ ઘડીની પ્રતિક્ષા" data-en="COUNTING DOWN TO FOREVER">શુભ ઘડીની પ્રતિક્ષા</span>
+          <h2 class="section-title-script" data-gu="મંગલ પ્રસંગે બાકી દિવસો" data-en="Counting Down to Forever">મંગલ પ્રસંગે બાકી દિવસો</h2>
+        </div>
+
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="cd-box">
+            <span id="cdDays" class="cd-num">--</span>
+            <span class="cd-lbl" data-gu="દિવસ" data-en="DAYS">દિવસ</span>
+          </div>
+          <div class="cd-box">
+            <span id="cdHours" class="cd-num">--</span>
+            <span class="cd-lbl" data-gu="કલાક" data-en="HOURS">કલાક</span>
+          </div>
+          <div class="cd-box">
+            <span id="cdMins" class="cd-num">--</span>
+            <span class="cd-lbl" data-gu="મિનિટ" data-en="MINUTES">મિનિટ</span>
+          </div>
+          <div class="cd-box">
+            <span id="cdSecs" class="cd-num">--</span>
+            <span class="cd-lbl" data-gu="સેકન્ડ" data-en="SECONDS">સેકન્ડ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: PROGRAM TIMELINE (SUVARNA AVSARO) -->
+      <section class="card-section reveal-on-scroll" id="timelineSection">
+        <div class="section-header">
+          <span class="section-kicker" data-gu="શુભ માંગલિક કાર્યક્રમ" data-en="WEDDING CELEBRATIONS">શુભ માંગલિક કાર્યક્રમ</span>
+          <h2 class="section-title-script" data-gu="સુવર્ણ અવસરો" data-en="Program Timeline">સુવર્ણ અવસરો</h2>
+        </div>
+
+        <div class="timeline-list">
+          <article class="timeline-item">
+            <div class="tl-dot">&#127926;</div>
+            <div class="tl-body">
+              <h3 data-gu="સાંજીના ગીત" data-en="Sanjina Geet (Sangeet)">સાંજીના ગીત</h3>
+              <p class="tl-meta" data-gu="મહા સુદ ૪, બુધવાર • તા. ૧૦/૦૨/૨૦૨૭" data-en="Wednesday, Feb 10, 2027 • Maha Sud 4">મહા સુદ ૪, બુધવાર • તા. ૧૦/૦૨/૨૦૨૭</p>
+              <p class="tl-time" data-gu="શુભ ચોઘડિયે" data-en="Auspicious Choghadiya">શુભ ચોઘડિયે</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="tl-dot">&#127802;</div>
+            <div class="tl-body">
+              <h3 data-gu="મંડપ મુહુર્ત" data-en="Mandap Muhurt">મંડપ મુહુર્ત</h3>
+              <p class="tl-meta" data-gu="મહા સુદ ૫, ગુરૂવાર • તા. ૧૧/૦૨/૨૦૨૭" data-en="Thursday, Feb 11, 2027 • Maha Sud 5">મહા સુદ ૫, ગુરૂવાર • તા. ૧૧/૦૨/૨૦૨૭</p>
+              <p class="tl-time" data-gu="સવારે ૭-૦૦ કલાકે" data-en="7:00 AM">સવારે ૭-૦૦ કલાકે</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="tl-dot">&#128131;</div>
+            <div class="tl-body">
+              <h3 data-gu="રાસની રમઝટ" data-en="Raas Garba Night">રાસની રમઝટ</h3>
+              <p class="tl-meta" data-gu="મહા સુદ ૫, ગુરૂવાર • તા. ૧૧/૦૨/૨૦૨૭" data-en="Thursday, Feb 11, 2027 • Maha Sud 5">મહા સુદ ૫, ગુરૂવાર • તા. ૧૧/૦૨/૨૦૨૭</p>
+              <p class="tl-time" data-gu="રાત્રે ૯-૦૦ કલાકે" data-en="9:00 PM">રાત્રે ૯-૦૦ કલાકે</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="tl-dot">&#128014;</div>
+            <div class="tl-body">
+              <h3 data-gu="જાન આગમન" data-en="Jaan Aagman (Baraat)">જાન આગમન</h3>
+              <p class="tl-meta" data-gu="મહા સુદ ૫, શુક્રવાર • તા. ૧૨/૦૨/૨૦૨૭" data-en="Friday, Feb 12, 2027 • Maha Sud 5">મહા સુદ ૫, શુક્રવાર • તા. ૧૨/૦૨/૨૦૨૭</p>
+              <p class="tl-time" data-gu="સવારે ૯-૦૦ કલાકે" data-en="9:00 AM">સવારે ૯-૦૦ કલાકે</p>
+            </div>
+          </article>
+
+          <article class="timeline-item highlight-event">
+            <div class="tl-dot">&#128141;</div>
+            <div class="tl-body">
+              <h3 data-gu="હસ્ત મેળાપ" data-en="Hast Melap (Wedding Ceremony)">હસ્ત મેળાપ</h3>
+              <p class="tl-meta" data-gu="મહા સુદ ૫, શુક્રવાર • તા. ૧૨/૦૨/૨૦૨૭" data-en="Friday, Feb 12, 2027 • Maha Sud 5">મહા સુદ ૫, શુક્રવાર • તા. ૧૨/૦૨/૨૦૨૭</p>
+              <p class="tl-time" data-gu="શુભ ચોઘડિયે" data-en="Auspicious Choghadiya">શુભ ચોઘડિયે</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="tl-dot">&#127869;</div>
+            <div class="tl-body">
+              <h3 data-gu="મધુર ભોજન" data-en="Madhur Bhojan (Wedding Feast)">મધુર ભોજન</h3>
+              <p class="tl-meta" data-gu="મહા સુદ ૫, શુક્રવાર • તા. ૧૨/૦૨/૨૦૨૭" data-en="Friday, Feb 12, 2027 • Maha Sud 5">મહા સુદ ૫, શુક્રવાર • તા. ૧૨/૦૨/૨૦૨૭</p>
+              <p class="tl-time" data-gu="બપોરે ૧૨-૦૦ કલાકે" data-en="12:00 PM">બપોરે ૧૨-૦૦ કલાકે</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION: VENUE & MAP -->
+      <section class="card-section reveal-on-scroll" id="venueSection">
+        <div class="section-header">
+          <span class="section-kicker" data-gu="શુભ લગ્ન સ્થળ" data-en="THE VENUE">શુભ લગ્ન સ્થળ</span>
+          <h2 class="section-title-script" data-gu="જલારામ પાર્ટી પ્લોટ" data-en="Jalaram Party Plot">જલારામ પાર્ટી પ્લોટ</h2>
+          <p class="venue-address" data-gu="જુનાગઢ બાયપાસ, યાર્ડની સામે, કેશોદ - ૩૬૨૨૨૦" data-en="Junagadh Bypass, Opp. Yard, Keshod - 362220">
+            જુનાગઢ બાયપાસ, યાર્ડની સામે, કેશોદ - ૩૬૨૨૨૦
+          </p>
+        </div>
+
+        <div class="map-card">
+          <iframe
+            title="Jalaram Party Plot Keshod Map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Jalaram%20Party%20Plot%20Keshod%20362220&t=&z=14&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+
+        <div class="venue-actions">
+          <a class="btn-olive" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Jalaram+Party+Plot+Junagadh+Bypass+Keshod+362220">
+            &#128205; <span data-gu="ગુગલ મેપમાં રસ્તો જુઓ" data-en="View on Google Maps">ગુગલ મેપમાં રસ્તો જુઓ</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION: MADHUR KALRAV & FAMILY DIRECTORY -->
+      <section class="card-section reveal-on-scroll" id="familySection">
+        <div class="kalrav-box">
+          <span class="section-kicker" data-gu="મધુર કલરવ" data-en="WITH LOVE FROM LITTLE ONES">મધુર કલરવ</span>
+          <p class="kalrav-poem">
+            હસતી અને હસાવતી, સુંદર અને સોહામણી, માણેક કરતા મોંઘી, સોના કરતા સવાઈ, રૂપ કરતા રૂડી,<br />
+            એવી અમારી લાડલી માસી તથા ફઈ તથા દીદીના લગ્નમાં જલુલને જલુલ આવજો...
+          </p>
+          <p class="kalrav-kids">– ક્રિશ, નવ્યશ્રી, વૈદેહી, મિરલ, કરણ, તેજવી, નેતલ, કુશ...</p>
+        </div>
+
+        <div class="section-header" style="margin-top:18px;">
+          <span class="section-kicker" data-gu="પરમાર પરિવાર" data-en="FAMILY &amp; HOSTS">પરમાર પરિવાર</span>
+          <h2 class="section-title-script" data-gu="નિમંત્રક અને સ્નેહાધીન" data-en="With Warm Regards">નિમંત્રક અને સ્નેહાધીન</h2>
+        </div>
+
+        <div class="family-tabs" role="tablist">
+          <button type="button" class="fam-tab active" data-fam="hosts" data-gu="નિમંત્રક" data-en="Hosts">નિમંત્રક</button>
+          <button type="button" class="fam-tab" data-fam="snehadhin" data-gu="સ્નેહાધીન" data-en="Elders">સ્નેહાધીન</button>
+          <button type="button" class="fam-tab" data-fam="relatives" data-gu="પરિવાર પક્ષ" data-en="Family">પરિવાર પક્ષ</button>
+        </div>
+
+        <div id="fam-hosts" class="fam-panel active">
+          <div class="hosts-card">
+            <h4 data-gu="અવસરનું આંગણું / નિમંત્રક" data-en="With Blessings &amp; Warm Welcome">અવસરનું આંગણું / નિમંત્રક</h4>
+            <p class="host-names">
+              શ્રી ભરતભાઈ જેઠાભાઈ પરમાર<br />
+              શ્રી હિરેનભાઈ ભરતભાઈ પરમાર<br />
+              શ્રી ક્રિશભાઈ ભરતભાઈ પરમાર
+            </p>
+            <p class="host-addr">મવડી મેઈન રોડ, ઉદયનગર - ૨, શેરી નં. ૩, રાજકોટ.</p>
+            <div class="phone-chips">
+              <a href="tel:+917405905868" class="phone-chip">&#128222; ૭૪૦૫૯ ૦૫૮૬૮</a>
+              <a href="tel:+917016782808" class="phone-chip">&#128222; ૭૦૧૬૭ ૮૨૮૦૮</a>
+            </div>
+            <p class="note-badge">વાસણ પ્રથા બંધ છે.</p>
+          </div>
+        </div>
+
+        <div id="fam-snehadhin" class="fam-panel">
+          <div class="fam-grid">
+            <div>સ્વ. જેઠાભાઈ હામાભાઈ પરમાર</div><div>સ્વ. રંભાબેન જેઠાભાઈ પરમાર</div>
+            <div>શ્રી ભુપતભાઈ જેઠાભાઈ પરમાર</div><div>અ.સૌ. લાભુબેન ભુપતભાઈ પરમાર</div>
+            <div>શ્રી નાનજીભાઈ જેઠાભાઈ પરમાર</div><div>અ.સૌ. હંસાબેન નાનજીભાઈ પરમાર</div>
+            <div>સ્વ. ગોવિંદભાઈ જેઠાભાઈ પરમાર</div><div>ગં.સ્વ. કાંતાબેન ગોવિંદભાઈ પરમાર</div>
+            <div>શ્રી ભરતભાઈ જેઠાભાઈ પરમાર</div><div>અ.સૌ. કિરણબેન ભરતભાઈ પરમાર</div>
+            <div>શ્રી રમેશભાઈ ભુપતભાઈ પરમાર</div><div>અ.સૌ. ચંદ્રિકાબેન રમેશભાઈ પરમાર</div>
+            <div>શ્રી જગદીશભાઈ નાનજીભાઈ પરમાર</div><div>અ.સૌ. કિરણબેન જગદીશભાઈ પરમાર</div>
+            <div>શ્રી રાહુલભાઈ ગોવિંદભાઈ પરમાર</div><div>અ.સૌ. નેહાબેન રાહુલભાઈ પરમાર</div>
+          </div>
+        </div>
+
+        <div id="fam-relatives" class="fam-panel">
+          <div class="fam-subblock">
+            <h5>દર્શનાભિલાષી</h5>
+            <p>શ્રી હિરેનભાઈ ભરતભાઈ પરમાર &bull; શ્રી ક્રિશ ભરતભાઈ પરમાર &bull; શ્રી હેમાંગભાઈ નાનજીભાઈ પરમાર &bull; કુ. જયશ્રીબેન નાનજીભાઈ પરમાર</p>
+          </div>
+          <div class="fam-subblock">
+            <h5>મોસાળ પક્ષ</h5>
+            <p>શ્રી સંજયભાઈ રવજીભાઈ વાઢેર &bull; અ.સૌ. કાજલબેન સંજયભાઈ વાઢેર &bull; શ્રી જ્યોતિષભાઈ</p>
+          </div>
+          <div class="fam-subblock">
+            <h5>જમાઈ પક્ષ</h5>
+            <p>શ્રી પ્રકાશકુમાર દેવજીભાઈ ચૌહાણ &amp; અ.સૌ. વર્ષાબેન &bull; શ્રી સંજયકુમાર મનસુખભાઈ ચુડાસમા &amp; અ.સૌ. ગીતાબેન &bull; શ્રી વિવેકકુમાર અરવિંદભાઈ ચાવડા &amp; અ.સૌ. નિરાલીબેન</p>
+          </div>
+          <div class="fam-subblock">
+            <h5>ફઈ પક્ષ</h5>
+            <p>અ.સૌ. હંસાબેન ઉકાભાઈ નાગર &bull; ગં.સ્વ. પુષ્પાબેન હરસુખભાઈ યાદવ &bull; અ.સૌ. શાન્તીબેન હરસુખભાઈ ચાવડા</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: RSVP & BLESSINGS -->
+      <section class="card-section rsvp-section reveal-on-scroll" id="rsvpSection">
+        <div class="section-header">
+          <div class="rsvp-env-icon">&#9993;</div>
+          <span class="section-kicker" data-gu="ડિઝીટલ આમંત્રણ પ્રતિસાદ" data-en="RSVP &amp; BLESSINGS">ડિઝીટલ આમંત્રણ પ્રતિસાદ</span>
+          <h2 class="section-title-script" data-gu="આપના આશિર્વાદ અને OK મેસેજ" data-en="RSVP">આપના આશિર્વાદ અને OK મેસેજ</h2>
+          <p class="section-sub" data-gu="અમારા પરિવારના શુભ લગ્ન પ્રસંગનું ડિઝીટલ આમંત્રણ રૂબરૂ મળ્યા તુલ્ય સમજી અંતરના આશિર્વાદ આપવા જરૂરથી પધારશોજી. સ્નેહીશ્રી આ કાર્ડ વાંચી OK મેસેજ કરવા નમ્ર વિનંતી." data-en="Your love, blessings, and presence are the greatest gift. Kindly confirm via WhatsApp below.">
+            અમારા પરિવારના શુભ લગ્ન પ્રસંગનું ડિઝીટલ આમંત્રણ રૂબરૂ મળ્યા તુલ્ય સમજી અંતરના આશિર્વાદ આપવા જરૂરથી પધારશોજી. સ્નેહીશ્રી આ કાર્ડ વાંચી OK મેસેજ કરવા નમ્ર વિનંતી.
+          </p>
+        </div>
+
+        <form id="rsvpForm" class="rsvp-form">
+          <div class="rsvp-field">
+            <label for="rsvpName" data-gu="આપનું પૂરું નામ" data-en="Your Full Name">આપનું પૂરું નામ</label>
+            <input id="rsvpName" type="text" placeholder="દા.ત. શ્રી રમેશભાઈ પટેલ" required />
+          </div>
+          <div class="rsvp-field">
+            <label for="rsvpAttending" data-gu="ઉપસ્થિતિ" data-en="Will you be attending?">ઉપસ્થિતિ</label>
+            <select id="rsvpAttending">
+              <option value="અમે સહપરિવાર જરૂરથી પધારીશું (OK)" data-gu="અમે સહપરિવાર જરૂરથી પધારીશું (OK)" data-en="Yes, we will attend with family (OK)">અમે સહપરિવાર જરૂરથી પધારીશું (OK)</option>
+              <option value="કાર્ડ વાંચ્યું છે — હૃદયપૂર્વકના આશિર્વાદ (OK)" data-gu="કાર્ડ વાંચ્યું છે — હૃદયપૂર્વકના આશિર્વાદ (OK)" data-en="Sending heartfelt blessings from afar">કાર્ડ વાંચ્યું છે — હૃદયપૂર્વકના આશિર્વાદ (OK)</option>
+            </select>
+          </div>
+          <div class="rsvp-field">
+            <label for="rsvpMsg" data-gu="શુભેચ્છા સંદેશ (વૈકલ્પિક)" data-en="Your Message / Blessings">શુભેચ્છા સંદેશ (વૈકલ્પિક)</label>
+            <textarea id="rsvpMsg" rows="2" placeholder="નવદંપતિને શુભાશિષ..."></textarea>
+          </div>
+          <button type="submit" class="btn-whatsapp">
+            <span data-gu="વોટ્સએપ પર OK મેસેજ મોકલો" data-en="Send OK &amp; Blessings on WhatsApp">વોટ્સએપ પર OK મેસેજ મોકલો</span>
+          </button>
+        </form>
+
+        <!-- Host Tool: Generate personalized guest link -->
+        <details class="host-link-maker">
+          <summary data-gu="મેહમાનના નામ સાથે લિંક બનાવો (Host Tool)" data-en="Create Personalized Guest Link (Host Tool)">મેહમાનના નામ સાથે લિંક બનાવો (Host Tool)</summary>
+          <div class="maker-body">
+            <input id="customGuestInput" type="text" placeholder="દા.ત. શ્રી રમેશભાઈ મગનભાઈ પટેલ, રાજકોટ" />
+            <div class="maker-actions">
+              <button type="button" id="btnCopyGuestLink" class="btn-outline-olive btn-sm" data-gu="લિંક કોપી કરો" data-en="Copy Link">લિંક કોપી કરો</button>
+              <button type="button" id="btnShareGuestWa" class="btn-olive btn-sm" data-gu="WhatsApp પર મોકલો" data-en="Share via WhatsApp">WhatsApp પર મોકલો</button>
+            </div>
+            <p id="generatedLinkPreview" class="link-preview hidden"></p>
+          </div>
+        </details>
+
+        <footer class="kankotri-footer">
+          <p>...પરમાર પરિવાર... આપના આગમનની પ્રતિક્ષામાં....</p>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

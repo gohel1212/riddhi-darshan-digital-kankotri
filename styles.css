@@ -1,0 +1,1114 @@
+:root {
+  --sage-dark: #435337;
+  --sage: #5c6f4b;
+  --sage-light: #e8ede2;
+  --cream: #faf4ea;
+  --parchment: #f5ebdc;
+  --gold: #b88c46;
+  --gold-light: #e8cfa0;
+  --maroon: #6e1f1a;
+  --maroon-deep: #4e1511;
+  --ink: #33251e;
+  --muted: #766358;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #2c3426;
+  color: var(--ink);
+  font-family: "Noto Serif Gujarati", "Cormorant Garamond", Georgia, serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.desktop-backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(184, 140, 70, 0.16), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(92, 111, 75, 0.28), transparent 55%),
+    linear-gradient(160deg, #1f261b 0%, #333e2b 55%, #1d2219 100%);
+  z-index: 0;
+}
+
+/* ==================== FLOATING PILLS & BUTTONS ==================== */
+.float-btn,
+.float-pill {
+  position: fixed;
+  z-index: 95;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(250, 244, 234, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.float-btn:active,
+.float-pill:active {
+  transform: scale(0.95);
+}
+
+.float-music {
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.float-music.playing {
+  background: var(--sage);
+  color: #fff;
+  animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(92, 111, 75, 0.55); }
+  70% { box-shadow: 0 0 0 10px rgba(92, 111, 75, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(92, 111, 75, 0); }
+}
+
+.float-pill {
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.float-lang {
+  bottom: 14px;
+  left: 14px;
+}
+
+.lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+.float-replay {
+  bottom: 14px;
+  right: 14px;
+}
+
+@media (min-width: 520px) {
+  .float-music {
+    right: calc(50% - 205px);
+    top: 24px;
+  }
+  .float-lang {
+    left: calc(50% - 205px);
+    bottom: 24px;
+  }
+  .float-replay {
+    right: calc(50% - 205px);
+    bottom: 24px;
+  }
+}
+
+/* ==================== PHONE SHELL ==================== */
+.phone-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--cream);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  overflow-x: hidden;
+}
+
+@media (min-width: 520px) {
+  .phone-shell {
+    margin: 14px auto;
+    border-radius: 26px;
+    border: 3px solid rgba(232, 207, 160, 0.35);
+    min-height: calc(100vh - 28px);
+    overflow: hidden;
+  }
+}
+
+/* ==================== 1. SAGE BOTANICAL DOUBLE DOORS ==================== */
+.door-overlay {
+  position: fixed;
+  inset: 0;
+  max-width: 440px;
+  margin: 0 auto;
+  z-index: 80;
+  perspective: 1400px;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+@media (min-width: 520px) {
+  .door-overlay,
+  .curtain-overlay {
+    top: 14px;
+    bottom: 14px;
+    border-radius: 24px;
+  }
+}
+
+.door-overlay.opened {
+  pointer-events: none;
+}
+
+.door-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.08), transparent 60%),
+    linear-gradient(155deg, #647652 0%, #4d5d3f 55%, #3d4b31 100%);
+  box-shadow: inset 0 0 40px rgba(20, 28, 15, 0.35);
+  transition: transform 1.25s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease 1.05s;
+  overflow: hidden;
+}
+
+.door-left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.door-right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.door-overlay.opening .door-left {
+  transform: translateX(-102%) rotateY(32deg);
+}
+
+.door-overlay.opening .door-right {
+  transform: translateX(102%) rotateY(-32deg);
+}
+
+.door-overlay.opened {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.door-panel-inset {
+  position: absolute;
+  inset: 22px 16px;
+  border: 1.5px solid rgba(232, 207, 160, 0.38);
+  border-radius: 8px;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.16);
+}
+
+.door-gold-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #9f7939, #f1d9a7, #9f7939);
+}
+
+.door-edge-right { right: 0; }
+.door-edge-left { left: 0; }
+
+/* Botanical SVG Embossed Relief on Doors */
+.door-botanical {
+  position: absolute;
+  width: 170px;
+  height: 220px;
+  opacity: 0.28;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 240'%3E%3Cg fill='none' stroke='%23e8cfa0' stroke-width='2'%3E%3Cpath d='M20,10 C45,65 65,120 120,210'/%3E%3Cpath d='M45,55 C80,45 100,25 110,12 C90,20 65,30 45,55Z' fill='%23e8cfa0' fill-opacity='0.35'/%3E%3Cpath d='M65,95 C105,88 128,70 140,55 C115,62 85,72 65,95Z' fill='%23e8cfa0' fill-opacity='0.35'/%3E%3Cpath d='M42,88 C18,105 10,130 12,150 C25,130 35,108 42,88Z' fill='%23e8cfa0' fill-opacity='0.35'/%3E%3Cpath d='M90,145 C128,142 152,126 165,112 C138,116 110,126 90,145Z' fill='%23e8cfa0' fill-opacity='0.35'/%3E%3Cpath d='M75,140 C48,158 38,185 40,205 C56,184 68,162 75,140Z' fill='%23e8cfa0' fill-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.door-botanical-tl { top: 10px; left: 6px; }
+.door-botanical-tr { top: 10px; right: 6px; transform: scaleX(-1); }
+.door-botanical-bl { bottom: 10px; left: 6px; transform: scaleY(-1); }
+.door-botanical-br { bottom: 10px; right: 6px; transform: scale(-1, -1); }
+
+/* Center Hanging Cord & Wax Seal */
+.door-center-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.door-overlay.opening .door-center-wrap {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.hanging-cord {
+  position: absolute;
+  top: 0;
+  bottom: 50%;
+  width: 3px;
+  background: linear-gradient(180deg, #2d251b 0%, #c8a25b 70%, #f0d79f 100%);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+.wax-crest {
+  position: relative;
+  z-index: 2;
+  width: 184px;
+  height: 224px;
+  border: 2px solid #d5b270;
+  border-radius: 50% / 44%;
+  background: radial-gradient(circle at 35% 30%, #fffaf0 0%, #f2e2c6 62%, #d8ba88 100%);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 6px rgba(232, 207, 160, 0.25),
+    inset 0 0 20px rgba(154, 114, 52, 0.25);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: gentleFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
+
+.crest-inner {
+  width: 100%;
+  height: 100%;
+  border: 1.5px dashed #b58d4b;
+  border-radius: 50% / 44%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 12px;
+}
+
+.crest-gu {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.crest-title {
+  font-family: "Great Vibes", cursive;
+  font-size: 27px;
+  color: var(--maroon-deep);
+  line-height: 1.1;
+}
+
+.crest-tap {
+  margin-top: 4px;
+  background: var(--sage-dark);
+  color: #fff8eb;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ==================== 2. ROYAL SILK PLEATED CURTAINS ==================== */
+.curtain-overlay {
+  position: fixed;
+  inset: 0;
+  max-width: 440px;
+  margin: 0 auto;
+  z-index: 70;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.curtain-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  background: repeating-linear-gradient(
+    90deg,
+    #f6ebda 0px,
+    #ead6b8 14px,
+    #fdf6eb 26px,
+    #dec49e 38px
+  );
+  box-shadow: inset 0 0 50px rgba(107, 81, 46, 0.28);
+  transition: transform 1.45s cubic-bezier(0.4, 0, 0.2, 1) 0.45s, opacity 0.5s ease 1.6s;
+}
+
+.curtain-left { left: 0; }
+.curtain-right { right: 0; }
+
+.curtain-overlay.opening .curtain-left {
+  transform: translateX(-105%) skewX(-3deg);
+}
+
+.curtain-overlay.opening .curtain-right {
+  transform: translateX(105%) skewX(3deg);
+}
+
+.curtain-overlay.opened {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ==================== FALLING PETALS CANVAS ==================== */
+.petal-canvas {
+  position: fixed;
+  inset: 0;
+  max-width: 440px;
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 55;
+}
+
+/* ==================== MAIN SCROLLABLE KANKOTRI ==================== */
+.kankotri-main {
+  position: relative;
+  z-index: 10;
+  padding-bottom: 64px;
+}
+
+/* HERO COURTYARD */
+.hero-courtyard {
+  position: relative;
+  min-height: 94vh;
+  background-image: url("courtyard-bg.jpg");
+  background-size: cover;
+  background-position: center top;
+  padding: 58px 20px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-arch-card {
+  width: 100%;
+  max-width: 345px;
+  background: rgba(252, 247, 238, 0.84);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(184, 140, 70, 0.4);
+  border-radius: 170px 170px 20px 20px;
+  padding: 24px 18px 20px;
+  box-shadow: 0 12px 35px rgba(72, 48, 25, 0.14);
+}
+
+.ganesh-emblem {
+  font-size: 24px;
+  color: var(--maroon);
+  line-height: 1;
+}
+
+.shlok-text {
+  margin: 2px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.mantra-sub {
+  margin: 0 0 10px;
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.guest-banner {
+  background: linear-gradient(135deg, rgba(92, 111, 75, 0.12), rgba(184, 140, 70, 0.16));
+  border: 1px dashed rgba(110, 31, 26, 0.35);
+  border-radius: 10px;
+  padding: 7px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.guest-label {
+  color: var(--muted);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.guest-name {
+  color: var(--maroon-deep);
+  font-weight: 700;
+}
+
+.intro-line {
+  margin: 4px 0 10px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: var(--sage-dark);
+}
+
+.couple-frame {
+  width: 138px;
+  height: 176px;
+  margin: 0 auto 12px;
+  padding: 5px;
+  border-radius: 75px 75px 14px 14px;
+  background: linear-gradient(135deg, #d7b476, #f5e2ba, #b88c46);
+  box-shadow: 0 10px 24px rgba(80, 48, 20, 0.22);
+}
+
+.couple-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 70px 70px 10px 10px;
+  display: block;
+}
+
+.couple-names-block h1 {
+  margin: 0;
+  font-size: 29px;
+  color: var(--maroon);
+  line-height: 1.2;
+}
+
+body.lang-en .couple-names-block h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 40px;
+}
+
+.gu-only { display: inline; }
+.en-only { display: none; }
+body.lang-en .gu-only { display: none; }
+body.lang-en .en-only { display: inline; }
+
+.parent-line {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.weds-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.divider-line {
+  flex: 1;
+  max-width: 65px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.weds-script {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.hero-invite-verse {
+  margin: 12px 0 8px;
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.scroll-cue {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sage-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.scroll-arrow {
+  animation: bounceY 1.5s infinite;
+}
+
+@keyframes bounceY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ==================== SHARED SECTION CARDS ==================== */
+.card-section {
+  padding: 28px 18px;
+  margin: 14px 14px;
+  background: var(--white);
+  border: 1px solid #eadcc8;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(51, 37, 30, 0.06);
+  text-align: center;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-header {
+  margin-bottom: 16px;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 4px;
+}
+
+.section-title-script {
+  margin: 0;
+  font-size: 23px;
+  color: var(--maroon);
+}
+
+body.lang-en .section-title-script {
+  font-family: "Great Vibes", cursive;
+  font-size: 34px;
+}
+
+.section-sub {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ==================== SCRATCH TO REVEAL HEART ==================== */
+.scratch-heart-stage {
+  position: relative;
+  width: 280px;
+  height: 255px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.revealed-date-card {
+  width: 256px;
+  height: 224px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: radial-gradient(circle, #fffdf8 0%, #f7ebd7 100%);
+  border: 2px solid #d5b270;
+  border-radius: 50%;
+  padding: 18px;
+  box-shadow: inset 0 0 24px rgba(184, 140, 70, 0.22);
+}
+
+.date-badge-tithi {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sage-dark);
+}
+
+.date-main {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.date-day {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 280px;
+  height: 255px;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.6s ease;
+}
+
+.scratch-canvas.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.save-date-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-olive,
+.btn-outline-olive,
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: transform 0.12s, filter 0.15s;
+}
+
+.btn-olive {
+  background: var(--sage-dark);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(67, 83, 55, 0.28);
+}
+
+.btn-outline-olive {
+  background: #fff;
+  color: var(--sage-dark);
+  border-color: var(--sage);
+}
+
+.btn-whatsapp {
+  width: 100%;
+  background: linear-gradient(135deg, #1b7f46 0%, #146336 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(27, 127, 70, 0.28);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+/* ==================== COUNTDOWN ==================== */
+.countdown-section {
+  background: linear-gradient(160deg, #fffdf9 0%, #f5ebdc 100%);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.cd-box {
+  background: #fff;
+  border: 1px solid #dfd0ba;
+  border-radius: 12px;
+  padding: 12px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cd-num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--maroon);
+  line-height: 1;
+}
+
+.cd-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ==================== PROGRAM TIMELINE ==================== */
+.timeline-list {
+  position: relative;
+  text-align: left;
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timeline-list::before {
+  content: "";
+  position: absolute;
+  left: 31px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold), var(--gold-light));
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.tl-dot {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fbf4e8;
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.highlight-event .tl-dot {
+  background: var(--maroon);
+  color: #fff;
+  border-color: var(--maroon);
+}
+
+.tl-body {
+  flex: 1;
+  background: #fcfaf6;
+  border: 1px solid #ede2d2;
+  border-radius: 12px;
+  padding: 10px 13px;
+}
+
+.highlight-event .tl-body {
+  background: #fdf4f3;
+  border-color: #e4bdb8;
+}
+
+.tl-body h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--maroon);
+}
+
+.tl-meta {
+  margin: 3px 0 2px;
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tl-time {
+  margin: 0;
+  font-size: 12px;
+  color: var(--sage-dark);
+  font-weight: 700;
+}
+
+/* ==================== VENUE & MAP ==================== */
+.venue-address {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.map-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #dfd0ba;
+  height: 210px;
+  margin-bottom: 14px;
+}
+
+.map-card iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ==================== KALRAV & FAMILY ==================== */
+.kalrav-box {
+  background: linear-gradient(135deg, #fdf6eb 0%, #f5e9d6 100%);
+  border: 1px dashed #c8a25b;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.kalrav-poem {
+  margin: 6px 0 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.kalrav-kids {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.family-tabs {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.fam-tab {
+  border: 1px solid #d7c7b2;
+  background: #faf6f0;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.fam-tab.active {
+  background: var(--maroon);
+  color: #fff;
+  border-color: var(--maroon);
+}
+
+.fam-panel {
+  display: none;
+  text-align: left;
+  font-size: 12.5px;
+}
+
+.fam-panel.active {
+  display: block;
+}
+
+.hosts-card {
+  text-align: center;
+  background: #fcfaf6;
+  border: 1px solid #eadcc8;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.hosts-card h4 {
+  margin: 0 0 6px;
+  color: var(--maroon);
+}
+
+.host-names {
+  margin: 0 0 6px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.host-addr {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.phone-chips {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.phone-chip {
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.note-badge {
+  display: inline-block;
+  margin: 0;
+  background: #fceeed;
+  color: var(--maroon);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.fam-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  background: #fcfaf6;
+  border: 1px solid #eadcc8;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 11.5px;
+}
+
+.fam-subblock {
+  background: #fcfaf6;
+  border: 1px solid #eadcc8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.fam-subblock h5 {
+  margin: 0 0 4px;
+  color: var(--maroon);
+  font-size: 13px;
+}
+
+.fam-subblock p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ==================== RSVP & HOST LINK MAKER ==================== */
+.rsvp-env-icon {
+  font-size: 26px;
+  color: var(--gold);
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.rsvp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rsvp-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.rsvp-field input,
+.rsvp-field select,
+.rsvp-field textarea,
+.host-link-maker input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 1px solid #d5c5af;
+  border-radius: 10px;
+  background: #fcfaf6;
+  color: var(--ink);
+}
+
+.host-link-maker {
+  margin-top: 18px;
+  text-align: left;
+  border-top: 1px dashed #dfd0ba;
+  padding-top: 12px;
+}
+
+.host-link-maker summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sage-dark);
+}
+
+.maker-body {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.maker-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.link-preview {
+  margin: 0;
+  font-size: 11px;
+  word-break: break-all;
+  color: var(--muted);
+  background: #f5efe6;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.kankotri-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #eee4d6;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.toast {
+  position: fixed;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--sage-dark);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 120;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
